@@ -1,5 +1,6 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+import { EyeIcon } from 'lucide-react-native';
 
 
 type Guide = {
@@ -59,32 +60,88 @@ const guides: Guide[] = [
 
 
 const FeaturedGuides = () => {
+  // Helper to format views (e.g., 12400 -> 12.4k)
+  const formatViews = (num: number) => {
+    return num >= 1000 ? (num / 1000).toFixed(1) + 'k' : num;
+  };
+
   return (
-    <View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={true}>
-        {guides?.map((guide, index) => (
-          <View key={index} className='w-64 mr-4 rounded-2xl overflow-hidden bg-white shadow-xl'>
-            <Image className='w-full h-40' resizeMode='cover' source={{uri: guide.image}}/>
+    <View className="mt-1">
+      <View className="flex-row justify-between items-center px-4 mb-4">
+        <Text className="text-2xl font-black text-slate-900 tracking-tight">
+          Featured Guides
+        </Text>
+        <Pressable>
+          <Text className="text-blue-600 font-bold text-xs uppercase tracking-widest">See all</Text>
+        </Pressable>
+      </View>
 
-            <View className='py-3'>
-              <Text className='text-base font-bold text-gray-900'>{guide.place}</Text>
-              <Text className='text-xs text-gary-600 bg-gray-100 rounded-lg px-1 py-1 mt-2'>{guide.description}</Text>
-              <View className='flex-row items-center mt-4'>
+      <ScrollView 
+        horizontal 
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingLeft: 15, paddingRight: 8 }}
+        snapToInterval={280} // Makes it feel "snappy"
+        decelerationRate="fast"
+      >
+        {guides.map((guide, index) => (
+          <Pressable 
+            key={index} 
+            className="w-[260px] mr-5 bg-white rounded-[32px] overflow-hidden shadow-xl shadow-slate-200 border border-slate-100"
+          >
+            {/* Image Section with "Views" Badge */}
+            <View className="relative">
+              <Image 
+                className="w-full h-44" 
+                source={{ uri: guide.image }} 
+                resizeMode="cover" 
+              />
+              <View className="absolute top-3 right-3 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full flex-row items-center">
+                <EyeIcon size={12} color="white" />
+                <Text className="text-[10px] text-white font-bold ml-1">
+                  {formatViews(guide.user.views)}
+                </Text>
+              </View>
+            </View>
 
-                <Image className='w-8 h-8 rounded-full mr-2' source={{uri:guide.user.avatar}}/>
-                <View className='flex-1'>
-                  <Text className='text-sm font-medium text-gray-900'>{guide.user.name}</Text>
-                  <Text className='text-[11px]  text-gray-500'>{guide.user.views}</Text>
+            {/* Content Section */}
+            <View className="p-4">
+              <Text className="text-lg font-black text-slate-900" numberOfLines={1}>
+                {guide.place}
+              </Text>
+              
+              <Text 
+                className="text-slate-500 text-xs mt-1 leading-4" 
+                numberOfLines={2}
+              >
+                {guide.description}
+              </Text>
+
+              {/* User Section */}
+              <View className="flex-row items-center mt-4 pt-3 border-t border-slate-50">
+                <Image 
+                  className="w-8 h-8 rounded-full bg-slate-200" 
+                  source={{ uri: guide.user.avatar }} 
+                />
+                <View className="ml-2">
+                  <Text className="text-xs font-bold text-slate-900">
+                    {guide.user.name}
+                  </Text>
+                  <Text className="text-[10px] text-slate-400 font-medium uppercase tracking-tighter">
+                    Travel Expert
+                  </Text>
+                </View>
+                
+                {/* Minimal Arrow for "Open" */}
+                <View className="ml-auto bg-slate-100 p-1.5 rounded-full">
+                   <Text className="text-[10px]">↗</Text>
                 </View>
               </View>
             </View>
-          </View>
+          </Pressable>
         ))}
       </ScrollView>
     </View>
-  )
-}
+  );
+};
 
-export default FeaturedGuides
-
-const styles = StyleSheet.create({})
+export default FeaturedGuides;

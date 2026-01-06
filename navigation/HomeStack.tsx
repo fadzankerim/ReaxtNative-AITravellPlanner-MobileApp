@@ -2,12 +2,14 @@ import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
+import { Place } from './GuideStack';
 
 
 export type HomeStackParamList = {
   HomeMain:undefined;
   NewTrip:undefined;
-  PlanTrip:{trip:any}
+  PlanTrip:{trip:any};
+  GuideDetail:{place:Place}
 }
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 

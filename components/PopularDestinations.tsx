@@ -1,5 +1,7 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+import { MapPinIcon } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
 type Destination = {
     name:string;
@@ -32,20 +34,60 @@ const destinations: Destination[] = [
 
 const PopularDestinations = () => {
   return (
-    <View className='mt-2'>
-      <ScrollView horizontal showsHorizontalScrollIndicator={true}>
-        {destinations?.map((destination,index) => (
-            <View key={index} className='mr-4 relative'>
-                <Image className='w-40 h-52 rounded-2xl' source={{uri:destination.image}}/>
-                <View className='absolute bottom-0 left-0 right-0 h-14 rounded-b-2xl justify-center flex items-center'>
-                    <Text className=' text-white font-bold text-md'>{destination.name}</Text>
+    <View className="mt-6">
+      <View className="flex-row justify-between items-end px-2 mb-4">
+        <View>
+          <Text className="text-2xl font-black text-slate-900 leading-7">Popular</Text>
+          <Text className="text-slate-400 font-medium text-sm">Top destinations for you</Text>
+        </View>
+        <Pressable>
+          <Text className="text-blue-600 font-bold text-xs uppercase tracking-widest">See All</Text>
+        </Pressable>
+      </View>
+
+      <ScrollView 
+        horizontal 
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingLeft: 10, paddingRight: 8 }}
+        snapToInterval={176} // w-40 (160) + mr-4 (16)
+        decelerationRate="fast"
+      >
+        {destinations.map((destination, index) => {
+          // Splitting name: "Kyoto, Japan" -> ["Kyoto", "Japan"]
+          const [city, country] = destination.name.split(', ');
+
+          return (
+            <Pressable key={index} className="mr-4 w-40">
+              <View className="relative shadow-sm shadow-black/20">
+                <Image 
+                  className="w-40 h-56 rounded-[28px]" 
+                  source={{ uri: destination.image }} 
+                  resizeMode="cover"
+                />
+                
+                {/* Text Container aligned to bottom-left */}
+                <View className="absolute bottom-5 left-4 right-2">
+                  <Text 
+                    className="text-white font-black text-xl leading-tight"
+                    style={{ textShadowColor: 'rgba(0, 0, 0, 0.75)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 10 }}
+                  >
+                    {city}
+                  </Text>
+                  <Text 
+                    className="text-white/90 font-medium text-xs"
+                    style={{ textShadowColor: 'rgba(0, 0, 0, 0.75)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 10 }}
+                  >
+                    {country}
+                  </Text>
                 </View>
-            </View>
-        ))}
+              </View>
+            </Pressable>
+          );
+        })}
       </ScrollView>
     </View>
-  )
-}
+  );
+};
 
 export default PopularDestinations
 

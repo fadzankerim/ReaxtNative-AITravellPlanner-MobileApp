@@ -1,4 +1,4 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
 type Weekend = {
@@ -31,20 +31,69 @@ const weekends: Weekend[] = [
 
 const WeekendTrips = () => {
   return (
-    <View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={true}>
-            {weekends?.map((weekend,index) => (
-                <View key={index} className='mr-4 relative'>
-                    <Image className='w-40 h-52 rounded-2xl' source={{uri:weekend.image}}/>
-                    <View className='absolute bottom-0 left-0 right-0 h-14 rounded-b-2xl justify-center flex-1 items-center'>
-                        <Text className=' text-white font-bold text-md'>{weekend.name}</Text>
-                    </View>
+    <View className="mt-8">
+      {/* Section Header */}
+      <View className="flex-row justify-between items-end px-2 mb-4">
+        <View>
+          <Text className="text-2xl font-black text-slate-900 leading-7">Weekend Getaways</Text>
+          <Text className="text-slate-400 font-medium text-sm">Perfect 2-3 day escapes</Text>
+        </View>
+        <Pressable>
+          <Text className="text-blue-600 font-bold text-xs uppercase tracking-widest">See All</Text>
+        </Pressable>
+      </View>
+
+      <ScrollView 
+        horizontal 
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingLeft: 10, paddingRight: 8 }}
+        snapToInterval={176} // Card width (160) + margin (16)
+        decelerationRate="fast"
+      >
+        {weekends.map((weekend, index) => {
+          // Splitting name: "Annecy, France" -> ["Annecy", "France"]
+          const [location, country] = weekend.name.split(', ');
+
+          return (
+            <Pressable key={index} className="mr-4 w-40">
+              <View className="relative shadow-sm shadow-black/10">
+                <Image 
+                  className="w-40 h-56 rounded-[28px]" 
+                  source={{ uri: weekend.image }} 
+                  resizeMode="cover"
+                />
+                
+                {/* Text Overlay */}
+                <View className="absolute bottom-5 left-4 right-2">
+                  <Text 
+                    className="text-white font-black text-lg leading-tight"
+                    style={{ 
+                      textShadowColor: 'rgba(0, 0, 0, 0.6)', 
+                      textShadowOffset: { width: 0, height: 1 }, 
+                      textShadowRadius: 8 
+                    }}
+                  >
+                    {location}
+                  </Text>
+                  <Text 
+                    className="text-white/90 font-medium text-[10px] uppercase tracking-wider"
+                    style={{ 
+                      textShadowColor: 'rgba(0, 0, 0, 0.6)', 
+                      textShadowOffset: { width: 0, height: 1 }, 
+                      textShadowRadius: 8 
+                    }}
+                  >
+                    {country}
+                  </Text>
                 </View>
-            ))}
-        </ScrollView>
+              </View>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
     </View>
-  )
-}
+  );
+};
 
 export default WeekendTrips
 

@@ -5,7 +5,7 @@ import {  BookImage, CircleUserRound, HomeIcon } from 'lucide-react-native';
 
 import ProfileScreen from '../screens/ProfileScreen';
 import HomeStack from './HomeStack';
-import GuideScreen from '../screens/GuideScreen';
+import GuideStack from './GuideStack';
 
 const Tab = createBottomTabNavigator();
 
@@ -55,7 +55,7 @@ const TabNavigator = () => {
 
       <Tab.Screen 
         name="Guide" 
-        component={GuideScreen}
+        component={GuideStack}
         options={{
           tabBarLabel: 'Guide',
           tabBarIcon: ({ color, focused }) => (

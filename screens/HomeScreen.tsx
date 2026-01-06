@@ -75,33 +75,19 @@ const HomeScreen = () => {
         </View>
       </View>
 
-      <View className='p-4'>
-        <Text className='text-2xl font-semibold mb-4'>
-          Featured guides from useres
-        </Text>
+      <View className=''>
         <FeaturedGuides/>
       </View>
 
-      <View className='p-4'>
-        <Text className='text-2xl font-semibold mb-4'>
-          Popular Destinations
-        </Text>
+      <View className='px-2'>
         <PopularDestinations/>
       </View>
 
-      <View className='p-4'>
-        <Text className='text-2xl font-semibold mb-4'>
-          Weekend Trips
-        </Text>
+      <View className='p-2'>
+        
         <WeekendTrips/>
       </View>
       
-
-      {/* 3. Your "New Trip" Card will go here */}
-      <View className="px-6 mt-10">
-         {/* We can build a nice AI prompt button here */}
-      </View>
-
       {/* Bottom Spacer so content doesn't hide behind the Tab Bar */}
       <View className="h-32" />
       </ScrollView>
